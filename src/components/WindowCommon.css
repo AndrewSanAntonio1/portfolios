@@ -1,0 +1,31 @@
+/* Common Window Styles */
+
+/* Window Header - Add cursor grab */
+.window-header {
+  cursor: grab !important;
+  user-select: none !important;
+}
+
+.window-header:active {
+  cursor: grabbing !important;
+}
+
+/* Window Title should not interfere with dragging */
+.window-title {
+  pointer-events: none;
+}
+
+/* Control buttons need pointer cursor */
+.control-btn {
+  pointer-events: auto;
+  cursor: pointer !important;
+}
+
+/* Window controls container needs pointer events */
+.window-controls {
+  pointer-events: auto;
+}
+
+.window-controls-spacer {
+  pointer-events: none;
+}
