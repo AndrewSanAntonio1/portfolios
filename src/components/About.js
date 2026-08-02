@@ -102,7 +102,7 @@ function About({ onClose }) {
 
         {/* Right Content */}
         <div className="about-main">
-          <div className="intro-label">// introduction</div>
+          <div className="intro-label">{'// introduction'}</div>
           <h1 className="intro-title">
             I build responsive and modern mobile & web applications that combine clear interfaces with reliable front-end engineering.
           </h1>

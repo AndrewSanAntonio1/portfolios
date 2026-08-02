@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 
 export const useDraggable = (isMaximized) => {
   const [position, setPosition] = useState({ x: 0, y: 0 })
@@ -16,18 +16,18 @@ export const useDraggable = (isMaximized) => {
     })
   }
 
-  const handleMouseMove = (e) => {
+  const handleMouseMove = useCallback((e) => {
     if (!isDragging) return
     
     setPosition({
       x: e.clientX - dragStart.x,
       y: e.clientY - dragStart.y
     })
-  }
+  }, [isDragging, dragStart])
 
-  const handleMouseUp = () => {
+  const handleMouseUp = useCallback(() => {
     setIsDragging(false)
-  }
+  }, [])
 
   useEffect(() => {
     if (isDragging) {
@@ -39,7 +39,7 @@ export const useDraggable = (isMaximized) => {
         document.removeEventListener('mouseup', handleMouseUp)
       }
     }
-  }, [isDragging, dragStart, position])
+  }, [isDragging, handleMouseMove, handleMouseUp])
 
   const getWindowStyle = (isMinimized) => {
     if (isMaximized || isMinimized) return {}
