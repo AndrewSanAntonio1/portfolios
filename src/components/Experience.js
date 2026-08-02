@@ -34,29 +34,47 @@ function Experience({ onClose }) {
   }
 
   const folders = [
-    { name: 'Work', items: 1 },
-    { name: 'Education', items: 1 },
-    { name: 'Certifications', items: 4 },
-    { name: 'Chess Achievements', items: 3 }
+    { name: 'Work', items: 2 },
+    { name: 'Education', items: 3 },
+    { name: 'Certifications', items: 3 },
+    { name: 'Chess Achievements', items: 4 }
   ]
 
   const workFiles = [
     { 
-      name: 'mobile-app-developer.md', 
+      name: 'quality-assurance-intern.md', 
       status: 'WORK', 
-      color: 'blue',
+      color: 'green',
       number: '01',
-      title: 'Mobile Application Developer',
+      title: 'Software Quality Assurance Intern',
       company: 'C8nnect IT Solutions Corporation',
-      period: 'February 2025 - Present',
+      period: 'June 2026 - Present',
       location: 'Philippines',
       type: 'Remote',
       arrangement: 'Internship',
-      description: 'Contributing to mobile application development through implementation, collaboration, and quality assurance.',
+      description: 'Supported quality assurance activities for the LGU HRIS by performing manual testing, documenting software defects, validating bug fixes, and ensuring reliable, user-friendly, and accurate system performance.',
       responsibilities: [
-        'Designed and improved mobile applications to create seamless user experiences.',
-        'Collaborated with various teams to integrate client feedback into application features.',
-        'Conducted thorough testing to identify and resolve bugs, enhancing overall app performance.'
+        'Executed manual test cases to identify defects and verify HRIS system functionality across multiple modules.',
+        'Collaborated with developers to report bugs, validate fixes, and improve overall software quality consistently.',
+        'Documented test results, performed regression testing, and ensured reliable HRIS functionality before system deployment.'
+      ]
+    },
+    { 
+      name: 'backend-developer.md', 
+      status: 'WORK', 
+      color: 'red',
+      number: '02',
+      title: 'Backend Developer Intern',
+      company: 'C8nnect IT Solutions Corporation',
+      period: 'July 2026 - Present',
+      location: 'Philippines',
+      type: 'Remote',
+      arrangement: 'Internship',
+      description: 'Developed and maintained backend services using Spring Boot, built RESTful APIs, integrated databases, implemented business logic, and collaborated with the team to deliver scalable and reliable applications.',
+      responsibilities: [
+        'Developed RESTful APIs using Spring Boot to support scalable and maintainable backend applications.',
+        'Designed and integrated database models while implementing business logic for core application features.',
+        'Collaborated with developers to debug issues, optimize performance, and ensure reliable backend system functionality.'
       ]
     }
   ]
@@ -108,96 +126,105 @@ function Experience({ onClose }) {
 
   const certificationFiles = [
     { 
-      name: 'aws-certified.md', 
+      name: 'it-certiport-database.md', 
       status: 'VALID', 
       color: 'orange',
-      title: 'AWS Certified Developer',
-      company: 'Amazon Web Services',
-      period: '2023',
-      description: 'No certification information has been added yet.'
+      title: 'IT Certiport Databases',
+      company: 'JRU',
+      period: '2026',
+      description: 'Successfully earned the IT Specialist Certiport Database certification, strengthening my SQL, database design, and management skills.'
     },
     { 
-      name: 'react-advanced.md', 
+      name: 'kiro-workshop-ai-powered-development.md', 
       status: 'VALID', 
       color: 'cyan',
-      title: 'Advanced React Development',
-      company: 'Online Platform',
-      period: '2022',
-      description: 'No certification information has been added yet.'
+      title: 'Seminar',
+      company: 'Amazon Web Services JRU',
+      period: '2026',
+      description: 'I recently earned a Certificate of Participation from the AWS Kiro Workshop.'
     },
     { 
-      name: 'javascript-expert.md', 
+      name: 'datacamp-scholar.md', 
       status: 'VALID', 
-      color: 'cyan',
-      title: 'JavaScript Expert Certification',
+      color: 'blue',
+      title: 'DataCamp Scholar',
       company: 'Online Platform',
-      period: '2022',
-      description: 'No certification information has been added yet.'
-    },
-    { 
-      name: 'nodejs-professional.md', 
-      status: 'VALID', 
-      color: 'cyan',
-      title: 'Node.js Professional',
-      company: 'Online Platform',
-      period: '2021',
-      description: 'No certification information has been added yet.'
+      period: '2026',
+      description: 'Proud to have earned a Certificate from DataCamp Scholar in partnership with the AWS Learning Club at JRU.'
     }
   ]
 
   const chessAchievementsFiles = [
     { 
-      name: 'tournament-championship.md', 
-      status: 'CHAMPION', 
+      name: 'ncr-representative.md', 
+      status: 'Team Silver Medalist', 
       color: 'orange',
       number: '01',
       title: 'Regional Chess Championship',
-      company: 'Philippines Chess Federation',
-      period: 'December 2024',
-      location: 'Philippines',
+      company: 'School event',
+      period: 'May 2024',
+      location: 'Paranaque',
       type: 'Tournament',
-      arrangement: 'Champion',
-      description: 'Won first place in the regional chess championship competing against top players.',
+      arrangement: 'Team Silver Medalist',
+      description: 'This tournament give me a experience once in a regional to play another player from different schools like uaap and ncaa.',
       responsibilities: [
-        'Achieved highest ELO rating in the tournament with consistent performance.',
+        'The tournament give me opportunity to recruit in team and request for uaap and ncaa to me to apply scholar.',
         'Demonstrated strategic mastery in classical time control format.',
         'Represented the region in national-level competitions.'
       ]
     },
     { 
-      name: 'school-chess-club.md', 
-      status: 'LEADER', 
-      color: 'blue',
+      name: 'pasig-grassroot-open-chess-tournament.md', 
+      status: 'Champion', 
+      color: 'green',
       number: '02',
-      title: 'Chess Club President',
-      company: 'Pamantasan ng Lungsod ng Pasig',
-      period: '2023 - 2024',
-      location: 'Philippines',
-      type: 'Leadership',
-      arrangement: 'Club Officer',
-      description: 'Led and organized the university chess club, promoting chess culture and competitive play.',
+      title: 'Pasig Grassroot Open Chess Tournament',
+      company: 'Pasig Grassroots',
+      period: '2024',
+      location: 'Pasig City',
+      type: 'Tournament',
+      arrangement: 'Champion',
+      description: 'Competed in the Grassroot Chess Tournament in Pasig, where I faced national masters and UAAP varsity players. After seven competitive rounds, I emerged as the tournament champion, making it one of my proudest chess achievements.',
       responsibilities: [
-        'Organized weekly chess training sessions and friendly tournaments.',
-        'Coordinated inter-university chess competitions and events.',
-        'Mentored beginner players and developed training programs.'
+      'Competed against national masters and UAAP varsity players in seven competitive tournament rounds.',
+      'Applied strategic thinking, decision-making, and problem-solving under competitive time constraints.',
+      'Demonstrated discipline, resilience, and sportsmanship while representing my skills throughout the tournament.'
       ]
     },
     { 
-      name: 'online-chess-rating.md', 
-      status: 'RATED', 
+      name: 'ncfp-philippine-national-classification.md', 
+      status: 'Rated', 
       color: 'green',
       number: '03',
-      title: 'Online Chess Master',
-      company: 'Chess.com / Lichess',
-      period: '2022 - Present',
-      location: 'Online',
-      type: 'Achievement',
-      arrangement: 'Master Rating',
-      description: 'Achieved master-level ratings on major online chess platforms through consistent play.',
+      title: 'Advanced Section',
+      company: 'NCFP National',
+      period: '2026',
+      location: 'Malolos Bulacan',
+      type: 'Tournament',
+      arrangement: 'Champion',
+      description: 'Won the NCFP National Advanced Section Championship in Malolos, Bulacan, demonstrating consistent performance, strategic decision-making, and resilience against strong competitive players throughout the tournament.',
       responsibilities: [
-        'Maintained 2200+ rating in rapid time control on Chess.com.',
-        'Participated in titled arena tournaments and team battles.',
-        'Analyzed games using engine analysis to improve strategic understanding.'
+      'Competed against highly skilled players in the NCFP National Advanced Section tournament.',
+      'Applied advanced chess strategies, tactical calculations, and effective time management during every match.',
+      'Maintained focus, discipline, and sportsmanship while achieving the championship title.'
+      ]
+    },
+    { 
+      name: 'ncaa-season-100-chess-tournament.md', 
+      status: 'NCAA', 
+      color: 'red',
+      number: '04',
+      title: 'NCAA Team Event',
+      company: 'NCAA',
+      period: '2024',
+      location: 'Manila',
+      type: 'Tournament',
+      arrangement: '2nd runner up',
+      description: 'Represented my university in the NCAA Season 100 Chess Team Event in Manila, contributing to the teams strong performance and earning the 2nd Runner-Up title through consistent play and teamwork.',
+      responsibilities: [
+      'Represented the university in the NCAA Season 100 Chess Team Event.',
+      'Contributed to team success through strategic gameplay and consistent tournament performance.',
+      'Demonstrated teamwork, discipline, and sportsmanship throughout the national collegiate competition.'
       ]
     }
   ]
@@ -267,21 +294,45 @@ function Experience({ onClose }) {
         {currentFile ? (
           // File Detail View
           <div className="file-detail">
-            <div className="file-detail-icon" style={{ '--file-color': getStatusColor(currentFile.color) }}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                <path d="M14 2v6h6"/>
-                <line x1="8" y1="13" x2="16" y2="13"/>
-                <line x1="8" y1="17" x2="16" y2="17"/>
-              </svg>
+            <div className="file-detail-container">
+              <div className="file-detail-header">
+                <div className="file-detail-status-badge" style={{ background: getStatusColor(currentFile.color) }}>
+                  {currentFile.status}
+                </div>
+                <h1 className="file-detail-title">{currentFile.title}</h1>
+                <p className="file-detail-technologies">{currentFile.company}</p>
+              </div>
+
+              <div className="file-detail-body">
+                <div className="file-detail-section">
+                  <h3 className="file-detail-section-title">DESCRIPTION</h3>
+                  <p className="file-detail-description">{currentFile.description}</p>
+                </div>
+
+                {currentFile.responsibilities && currentFile.responsibilities.length > 0 && (
+                  <div className="file-detail-section">
+                    <h3 className="file-detail-section-title">RESPONSIBILITIES</h3>
+                    <ul className="responsibilities-list">
+                      {currentFile.responsibilities.map((resp, idx) => (
+                        <li key={idx}>{resp}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {(currentFile.location || currentFile.type || currentFile.arrangement) && (
+                  <div className="file-detail-section">
+                    <h3 className="file-detail-section-title">DETAILS</h3>
+                    <div className="tech-stack-badges">
+                      {currentFile.location && <span className="tech-badge">{currentFile.location}</span>}
+                      {currentFile.type && <span className="tech-badge">{currentFile.type}</span>}
+                      {currentFile.arrangement && <span className="tech-badge">{currentFile.arrangement}</span>}
+                      {currentFile.period && <span className="tech-badge">{currentFile.period}</span>}
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
-            <div className="file-detail-status" style={{ background: getStatusColor(currentFile.color) }}>
-              {currentFile.status}
-            </div>
-            <h2 className="file-detail-title">{currentFile.title}</h2>
-            <p className="file-detail-company">{currentFile.company}</p>
-            <p className="file-detail-period">{currentFile.period}</p>
-            <p className="file-detail-description">{currentFile.description}</p>
           </div>
         ) : !currentFolder ? (
           // Folders Grid
@@ -306,45 +357,47 @@ function Experience({ onClose }) {
         ) : (
           // Timeline List View
           <div className="experience-timeline">
-            {getCurrentFiles().map((file, index) => (
-              <div key={index} className="timeline-item">
-                <div className="timeline-marker">
-                  <div className="timeline-number" style={{ borderColor: getStatusColor(file.color), color: getStatusColor(file.color) }}>
-                    {file.number}
+            <div className="timeline-container">
+              {getCurrentFiles().map((file, index) => (
+                <div key={index} className="timeline-item">
+                  <div className="timeline-marker">
+                    <div className="timeline-number" style={{ borderColor: getStatusColor(file.color), color: getStatusColor(file.color) }}>
+                      {file.number}
+                    </div>
+                    {index < getCurrentFiles().length - 1 && <div className="timeline-line"></div>}
                   </div>
-                  {index < getCurrentFiles().length - 1 && <div className="timeline-line"></div>}
-                </div>
-                <div className="timeline-content">
-                  <div className="timeline-header">
-                    <div className="timeline-left">
-                      <div className="timeline-badge" style={{ background: getStatusColor(file.color) }}>
-                        {file.status}
-                      </div>
-                      <h3 className="timeline-title">{file.title}</h3>
-                      <p className="timeline-company">{file.company}</p>
-                      {(file.location || file.type || file.arrangement) && (
-                        <div className="timeline-meta">
-                          {file.location && <span className="meta-tag">{file.location}</span>}
-                          {file.type && <span className="meta-tag">{file.type}</span>}
-                          {file.arrangement && <span className="meta-tag">{file.arrangement}</span>}
+                  <div className="timeline-content">
+                    <div className="timeline-header">
+                      <div className="timeline-left">
+                        <div className="timeline-badge" style={{ background: getStatusColor(file.color) }}>
+                          {file.status}
                         </div>
-                      )}
+                        <h3 className="timeline-title">{file.title}</h3>
+                        <p className="timeline-company">{file.company}</p>
+                        {(file.location || file.type || file.arrangement) && (
+                          <div className="timeline-meta">
+                            {file.location && <span className="meta-tag">{file.location}</span>}
+                            {file.type && <span className="meta-tag">{file.type}</span>}
+                            {file.arrangement && <span className="meta-tag">{file.arrangement}</span>}
+                          </div>
+                        )}
+                      </div>
+                      <div className="timeline-right">
+                        <span className="timeline-period">{file.period}</span>
+                      </div>
                     </div>
-                    <div className="timeline-right">
-                      <span className="timeline-period">{file.period}</span>
-                    </div>
+                    <p className="timeline-description">{file.description}</p>
+                    {file.responsibilities && file.responsibilities.length > 0 && (
+                      <ul className="timeline-responsibilities">
+                        {file.responsibilities.map((resp, idx) => (
+                          <li key={idx}>{resp}</li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
-                  <p className="timeline-description">{file.description}</p>
-                  {file.responsibilities && file.responsibilities.length > 0 && (
-                    <ul className="timeline-responsibilities">
-                      {file.responsibilities.map((resp, idx) => (
-                        <li key={idx}>{resp}</li>
-                      ))}
-                    </ul>
-                  )}
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         )}
       </div>

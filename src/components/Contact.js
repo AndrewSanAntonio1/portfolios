@@ -55,7 +55,7 @@ function Contact({ onClose }) {
       </div>
 
       {/* Window Content */}
-      <div className="contact-content" style={{ display: isMinimized ? 'none' : 'flex' }}>
+      <div className="contact-content">
         {/* Left Side */}
         <div className="contact-left">
           <div className="contact-subtitle">START A CONVERSATION</div>

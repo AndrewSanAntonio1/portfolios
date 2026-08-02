@@ -40,19 +40,66 @@
   z-index: 1000;
 }
 
-/* Menu Bar */
+/* Menu Bar - HIDE ON ALL SCREEN SIZES */
 .menu-bar {
-  height: 28px;
-  background: rgba(30, 30, 30, 0.95);
+  display: none !important;
+}
+
+/* Mobile Status Bar - SHOW ON ALL SCREEN SIZES */
+.mobile-status-bar {
+  display: flex !important;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  background: rgba(0, 0, 0, 0.95);
   backdrop-filter: blur(20px);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 1rem;
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.9);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  flex-shrink: 0;
+  z-index: 10000;
+  padding: 0 16px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.status-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-bar-brand {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.05em;
+}
+
+.status-bar-section {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.status-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-icon {
+  width: 14px;
+  height: 14px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.status-bar-time {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
 }
 
 .menu-left,
@@ -107,7 +154,20 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Motion Enabled */
+.desktop.motion-enabled::before {
   animation: desktopPulse 4s ease-in-out infinite;
+  opacity: 1;
+}
+
+/* Motion Disabled */
+.desktop.motion-disabled::before {
+  animation: none;
+  opacity: 0.3;
 }
 
 @keyframes desktopPulse {
@@ -164,6 +224,43 @@
   box-shadow: 
     0 10px 40px rgba(0, 0, 0, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: all 0.3s ease;
+}
+
+/* Compact Dock */
+.dock.dock-compact {
+  padding: 6px 10px;
+  gap: 6px;
+  border-radius: 16px;
+}
+
+.dock.dock-compact .dock-icon {
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  border-radius: 10px;
+}
+
+.dock.dock-compact .dock-item:hover {
+  transform: translateY(-16px) scale(1.15);
+}
+
+.dock.dock-compact .dock-indicator {
+  bottom: -4px;
+  width: 3px;
+  height: 3px;
+}
+
+/* Comfortable Dock (default) */
+.dock.dock-comfortable {
+  padding: 8px 12px;
+  gap: 8px;
+}
+
+.dock.dock-comfortable .dock-icon {
+  width: 48px;
+  height: 48px;
+  padding: 10px;
 }
 
 .dock-item {
@@ -267,6 +364,444 @@
     width: 44px;
     height: 44px;
     padding: 9px;
+  }
+}
+
+/* Mobile - Hide Desktop Dock, Show Menu Button */
+@media (max-width: 767px) {
+  /* Hide desktop dock on mobile */
+  .dock-container {
+    display: none;
+  }
+
+  /* Adjust desktop padding */
+  .desktop {
+    padding: 1rem;
+  }
+
+  .desktop-title {
+    font-size: 2rem;
+  }
+  
+  .desktop-subtitle {
+    font-size: 1rem;
+  }
+  
+  .menu-bar {
+    font-size: 0.7rem;
+  }
+  
+  .menu-left .menu-item:not(:first-child),
+  .menu-right .menu-icon:first-child {
+    display: none;
+  }
+
+  /* Hide camera notch on mobile */
+  .macbook-screen::before {
+    display: none;
+  }
+}
+
+/* Mobile Menu Button */
+.mobile-menu-button {
+  display: none;
+}
+
+/* Mobile Status Bar */
+.mobile-status-bar {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .mobile-status-bar {
+    display: flex !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 44px;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 10000;
+    padding: 0 16px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .status-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .status-bar-brand {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 0.05em;
+  }
+
+  .status-bar-section {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .status-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .status-icon {
+    width: 14px;
+    height: 14px;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .status-bar-time {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.8);
+    white-space: nowrap;
+  }
+
+  /* Adjust content to account for status bar */
+  .desktop {
+    padding-top: 0 !important;
+  }
+
+  /* Remove camera notch on mobile and tablet */
+  .macbook-screen::before {
+    display: none !important;
+  }
+
+  /* Adjust all window content for status bar on mobile/tablet */
+  .about-window,
+  .projects-window,
+  .experience-window,
+  .stack-window,
+  .resume-window,
+  .contact-window,
+  .terminal-window,
+  .settings-window {
+    padding-top: 44px !important;
+    box-sizing: border-box !important;
+  }
+
+  .mobile-menu-button {
+    display: flex;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.95), rgba(37, 99, 235, 0.95));
+    border: none;
+    border-radius: 50%;
+    box-shadow: 
+      0 8px 24px rgba(59, 130, 246, 0.4),
+      0 2px 8px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mobile-menu-button:active {
+    transform: scale(0.92);
+  }
+
+  .mobile-menu-button svg {
+    width: 28px;
+    height: 28px;
+    stroke: white;
+    fill: white;
+  }
+
+  .mobile-menu-button:hover {
+    transform: scale(1.05);
+    box-shadow: 
+      0 12px 32px rgba(59, 130, 246, 0.5),
+      0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* Mobile App Launcher Overlay */
+.app-launcher-overlay {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .app-launcher-overlay {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, 
+      rgba(255, 45, 85, 0.8) 0%, 
+      rgba(255, 105, 180, 0.6) 25%, 
+      rgba(59, 130, 246, 0.7) 50%, 
+      rgba(139, 92, 246, 0.6) 75%, 
+      rgba(251, 207, 232, 0.5) 100%);
+    backdrop-filter: blur(40px) saturate(150%);
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .app-launcher-overlay.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .app-launcher-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px 100px 24px;
+    transform: scale(1.1);
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .app-launcher-overlay.open .app-launcher-content {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  /* Close Button */
+  .launcher-close-btn {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .launcher-close-btn:active {
+    transform: scale(0.85);
+  }
+
+  .launcher-close-btn:hover {
+    background: rgba(255, 255, 255, 0.35);
+  }
+
+  .launcher-close-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke: white;
+    stroke-width: 2.5;
+  }
+
+  /* Status Bar - iOS Style */
+  .app-launcher-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 44px;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  /* App Grid */
+  .app-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px 20px;
+    max-width: 380px;
+    width: 100%;
+    padding: 0;
+  }
+
+  .app-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .app-icon:active {
+    transform: scale(0.85);
+  }
+
+  .app-icon-bg {
+    width: 64px;
+    height: 64px;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(30px) saturate(180%);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+      0 8px 20px rgba(0, 0, 0, 0.15),
+      0 2px 6px rgba(0, 0, 0, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* iOS-style glossy overlay */
+  .app-icon-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.25) 0%,
+      rgba(255, 255, 255, 0.1) 50%,
+      transparent 100%
+    );
+    border-radius: 14px 14px 0 0;
+  }
+
+  .app-icon:active .app-icon-bg {
+    box-shadow: 
+      0 4px 12px rgba(0, 0, 0, 0.2),
+      0 1px 3px rgba(0, 0, 0, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+
+  .app-icon-bg svg {
+    width: 32px;
+    height: 32px;
+    stroke: rgba(255, 255, 255, 1);
+    stroke-width: 2;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+    position: relative;
+    z-index: 1;
+  }
+
+  .app-label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    color: white;
+    text-align: center;
+    line-height: 1.2;
+    max-width: 70px;
+    word-wrap: break-word;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    letter-spacing: -0.01em;
+  }
+
+  /* Staggered animation for app icons */
+  .app-launcher-overlay.open .app-icon {
+    animation: appIconFadeIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    opacity: 0;
+  }
+
+  .app-launcher-overlay.open .app-icon:nth-child(1) { animation-delay: 0.05s; }
+  .app-launcher-overlay.open .app-icon:nth-child(2) { animation-delay: 0.08s; }
+  .app-launcher-overlay.open .app-icon:nth-child(3) { animation-delay: 0.11s; }
+  .app-launcher-overlay.open .app-icon:nth-child(4) { animation-delay: 0.14s; }
+  .app-launcher-overlay.open .app-icon:nth-child(5) { animation-delay: 0.17s; }
+  .app-launcher-overlay.open .app-icon:nth-child(6) { animation-delay: 0.2s; }
+  .app-launcher-overlay.open .app-icon:nth-child(7) { animation-delay: 0.23s; }
+  .app-launcher-overlay.open .app-icon:nth-child(8) { animation-delay: 0.26s; }
+
+  @keyframes appIconFadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.3) translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  /* Home Indicator (iOS style) */
+  .app-launcher-content::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    border-radius: 3px;
+  }
+
+  /* Adjust grid for smaller screens */
+  @media (max-width: 374px) {
+    .app-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px 16px;
+      max-width: 320px;
+    }
+
+    .app-icon-bg {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+    }
+
+    .app-icon-bg svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .app-label {
+      font-size: 0.625rem;
+      max-width: 60px;
+    }
+  }
+
+  /* Support for safe area */
+  @supports (padding-bottom: env(safe-area-inset-bottom)) {
+    .app-launcher-content {
+      padding-bottom: max(100px, calc(env(safe-area-inset-bottom) + 80px));
+      padding-top: max(80px, calc(env(safe-area-inset-top) + 60px));
+    }
+  }
+}
+
+/* Tablet and Desktop - Show Desktop Dock, Hide Mobile UI */
+@media (min-width: 768px) {
+  .mobile-menu-button {
+    display: none !important;
+  }
+
+  .app-launcher-overlay {
+    display: none !important;
+  }
+
+  .dock-container {
+    display: block;
   }
 }
 

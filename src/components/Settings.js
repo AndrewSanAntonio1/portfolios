@@ -2,19 +2,33 @@ import React, { useState } from 'react'
 import './Settings.css'
 import './WindowCommon.css'
 
-function Settings({ onClose, wallpaper: initialWallpaper, setWallpaper: updateWallpaper }) {
+function Settings({ onClose, wallpaper: initialWallpaper, setWallpaper: updateWallpaper, dockDensity: initialDockDensity, setDockDensity: updateDockDensity, interfaceMotion: initialInterfaceMotion, setInterfaceMotion: updateInterfaceMotion }) {
   const [isMinimized, setIsMinimized] = useState(false)
   const [isMaximized, setIsMaximized] = useState(false)
   const [accentColor, setAccentColor] = useState('violet')
   const [wallpaper, setWallpaper] = useState(initialWallpaper || 'design1')
-  const [interfaceMotion, setInterfaceMotion] = useState(true)
+  const [interfaceMotion, setInterfaceMotion] = useState(initialInterfaceMotion !== undefined ? initialInterfaceMotion : true)
   const [interfaceSounds, setInterfaceSounds] = useState(false)
-  const [dockDensity, setDockDensity] = useState('comfortable')
+  const [dockDensity, setDockDensity] = useState(initialDockDensity || 'comfortable')
 
   const handleWallpaperChange = (newWallpaper) => {
     setWallpaper(newWallpaper)
     if (updateWallpaper) {
       updateWallpaper(newWallpaper)
+    }
+  }
+
+  const handleDockDensityChange = (density) => {
+    setDockDensity(density)
+    if (updateDockDensity) {
+      updateDockDensity(density)
+    }
+  }
+
+  const handleInterfaceMotionChange = (enabled) => {
+    setInterfaceMotion(enabled)
+    if (updateInterfaceMotion) {
+      updateInterfaceMotion(enabled)
     }
   }
 
@@ -168,7 +182,7 @@ function Settings({ onClose, wallpaper: initialWallpaper, setWallpaper: updateWa
                 </div>
                 <div
                   className={`toggle-switch ${interfaceMotion ? 'active' : ''}`}
-                  onClick={() => setInterfaceMotion(!interfaceMotion)}
+                  onClick={() => handleInterfaceMotionChange(!interfaceMotion)}
                 >
                   <div className="toggle-switch-handle"></div>
                 </div>
@@ -214,13 +228,13 @@ function Settings({ onClose, wallpaper: initialWallpaper, setWallpaper: updateWa
                 <div className="button-group">
                   <button
                     className={`button-group-option ${dockDensity === 'compact' ? 'active' : ''}`}
-                    onClick={() => setDockDensity('compact')}
+                    onClick={() => handleDockDensityChange('compact')}
                   >
                     Compact
                   </button>
                   <button
                     className={`button-group-option ${dockDensity === 'comfortable' ? 'active' : ''}`}
-                    onClick={() => setDockDensity('comfortable')}
+                    onClick={() => handleDockDensityChange('comfortable')}
                   >
                     Comfortable
                   </button>
